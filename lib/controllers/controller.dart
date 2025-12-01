@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class Task {
@@ -24,5 +25,38 @@ class ToDoController extends GetxController {
 
   void deleteTask(int index){
     tasks.removeAt(index);
+  }
+}
+
+class ThemeController extends GetxController{
+  RxBool isDark = false.obs;
+
+  void ToggleDark(){
+    isDark.value = !isDark.value;
+    Get.changeThemeMode(
+      isDark.value? ThemeMode.dark:ThemeMode.light
+    );
+  }
+}
+
+class GreetingController extends GetxController{
+  RxString greet = "".obs;
+  @override
+  void onInit(){
+    updateGreeting();
+    super.onInit();
+  }
+
+  void updateGreeting(){
+    final hour = DateTime.now().hour;
+    if (hour >= 5 && hour < 12) {
+      greet.value = "Good Morning";
+    } else if (hour >= 12 && hour < 16) {
+      greet.value = "Good Afternoon";
+    } else if (hour >= 16 && hour < 20) {
+      greet.value = "Good Evening";
+    } else {
+      greet.value = "Good Night";
+    }
   }
 }

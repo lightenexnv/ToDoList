@@ -7,6 +7,8 @@ class TodoPage extends StatelessWidget {
 
   final ToDoController controller = Get.put(ToDoController());
   final TextEditingController textController = TextEditingController();
+  final ThemeController theme = Get.put(ThemeController());
+  final GreetingController greeting = Get.put(GreetingController());
 
 
   @override
@@ -18,22 +20,38 @@ class TodoPage extends StatelessWidget {
             padding: EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Center(
-                child: Text("Good Morning",style:
-                TextStyle(fontSize: Get.height*0.03),),
-              ),
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                    child: Obx(()=> Text(greeting.greet.value,style:
+                    TextStyle(fontSize: Get.height*0.03),),)
+                                  ),
+                    IconButton(onPressed: (){
+                      theme.ToggleDark();
+                      }, icon: Icon(Icons.dark_mode)
+                    )
+                  ],
+                ),
                 SizedBox(height: Get.height*0.05),
                 Row(
                   children: [
 
                     Expanded(
-                      child: TextField(
+                      child: Obx(() => TextField(
                         controller: textController,
                         decoration: InputDecoration(
                           hintText: "Enter your task",
 
                           filled: true,
-                          fillColor: Colors.white,
+                          fillColor: theme.isDark.value
+                              ? Colors.grey.shade800
+                              : Color(0xFFDCDDDF),
+                          hintStyle: TextStyle(
+                            color: theme.isDark.value
+                                ? Colors.grey.shade400
+                                : Colors.grey.shade600,
+                          ),
 
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -46,7 +64,7 @@ class TodoPage extends StatelessWidget {
                           ),
 
                         ),
-                      ),
+                      ),)
                     ),
 
                     const SizedBox(width: 10),
@@ -54,22 +72,29 @@ class TodoPage extends StatelessWidget {
                       height: 48,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xff14CBB4),
+                          backgroundColor: Color(0xff14CBB4),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
 
                         onPressed: () {
-                          controller.addtask(textController.text);
+                          if(textController.text.trim().isEmpty){
+                            Get.snackbar("Task Title is Empty","Pls Enter the Task Name",snackPosition: SnackPosition.BOTTOM);
+                          }else{
+                            controller.addtask(textController.text.trim());
+                          }
+                          textController.clear();
                         },
-                        child: const Text(
+                        child:Obx(()=> Text(
                           "ADD",
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            letterSpacing: 1,
+                            color: theme.isDark.value
+                                ? Colors.black
+                                : Colors.white,
                           ),
-                        ),
+                        ),)
                       ),
                     )
                   ],
@@ -129,10 +154,18 @@ class TodoPage extends StatelessWidget {
                     itemCount: controller.tasks.length,
                     itemBuilder: (context,index) {
                   final task = controller.tasks[index];
-                  return ListTile(leading: Checkbox(
-                    value: task.isDone,
-                    onChanged: (_) =>
-                        controller.taskStatus(index),
+                  return Card(child: ListTile(leading: Transform.scale(
+                    scale: 1.3,
+                    child: Checkbox(
+                      activeColor: Colors.teal,
+                      checkColor: theme.isDark.value
+                          ? Colors.white
+                          : Colors.white,
+                      shape: const CircleBorder(),
+                      value: task.isDone,
+                      onChanged: (_) =>
+                          controller.taskStatus(index),
+                    ),
                   ),
 
                     title: Text(
@@ -148,7 +181,8 @@ class TodoPage extends StatelessWidget {
                       icon: const Icon(Icons.delete, color: Colors.red),
                       onPressed: () =>
                           controller.deleteTask(index),
-                    ),);
+                    ),
+                  ),);
                     }))
 
 
