@@ -4,7 +4,12 @@
 
 An elegant Flutter to-do experience that keeps your daily tasks organised, themed, and delightful. **ToDooo** focuses on a single fast workflow: add what you need to get done and track progress without distractions. It leverages **GetX** for state management, provides manual light/dark theming, and ships with friendly greetings so the UI always feels alive.
 
-![ToDooo Screens](assets/screenshots/Screenshot_20251201_115926.png)
+<div>
+  <img src="assets/screenshots/Screenshot_20251201_115926.png" width="220" alt="Home preview" />
+  <img src="assets/screenshots/Screenshot_20251201_120132.png" width="220" alt="Dark mode preview" />
+  <img src="assets/screenshots/Screenshot_20251201_120142.png" width="220" alt="Task list preview" />
+  <img src="assets/screenshots/Screenshot_20251201_120841.png" width="220" alt="Input and stats preview" />
+</div>
 
 </div>
 
